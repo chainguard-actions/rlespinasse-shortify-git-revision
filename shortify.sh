@@ -33,7 +33,7 @@ if [ "$(git cat-file -e "${REVISION}" 2>&1)" == "" ]; then
   SHORT_PUBLICATION="true"
 elif [ "${INPUT_SHORT_ON_ERROR}" == "true" ]; then
   if [ -n "${INPUT_LENGTH}" ]; then
-    SHORT_VALUE=$(cut -c1-"${INPUT_LENGTH}" <<< "${REVISION}")
+    SHORT_VALUE=$(cut -c1-"${INPUT_LENGTH}" <<<"${REVISION}")
     SHORT_PUBLICATION="true"
   else
     echo "::error ::The input 'length' is mandatory with 'short-on-error' set to 'true'"
