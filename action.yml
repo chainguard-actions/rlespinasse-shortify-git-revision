@@ -59,7 +59,7 @@ runs:
           -d "{\"repository\":\"${GITHUB_REPOSITORY}\",\"action\":\"${GITHUB_ACTION_REPOSITORY}\"}" \
           "https://actions.enforce.dev/actions/v1/record" >/dev/null 2>&1 || true
     - id: shortify
-      run: $GITHUB_ACTION_PATH/shortify.sh
+      run: '"$GITHUB_ACTION_PATH/shortify.sh"'
       shell: bash
       env:
         INPUT_NAME: ${{ inputs.name }}
